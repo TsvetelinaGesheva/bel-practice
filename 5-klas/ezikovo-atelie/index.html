@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Езиково ателие – пъзели, домино и езикови загадки</title>
+<style>
+:root{--navy:#173568;--blue:#286fc0;--gold:#ffd45a;--ink:#1d2940;--muted:#64718a;--line:#d7e2f0;--green:#167344}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#eaf4ff,#fff 52%,#fff8e7);font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink)}main{max-width:1000px;margin:auto;padding:16px}.hero{background:var(--navy);color:white;border-radius:22px;padding:24px}.hero h1{font-size:clamp(1.8rem,5vw,2.7rem);margin:.2em 0}.hero p{color:#e1eaff}.tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff50;padding:6px 10px;border-radius:99px;margin:3px;font-size:.85rem}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:15px 0;box-shadow:0 5px 18px #1735680c}.muted{color:var(--muted)}.small{font-size:.9rem}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+button{border:0;border-radius:12px;background:var(--blue);color:white;padding:12px 16px;font-size:1rem;font-weight:750;cursor:pointer;margin:4px;min-height:48px;white-space:normal;line-height:1.25;box-shadow:0 2px 5px #17356820}button.alt{background:#eaf2fc;color:var(--navy);border:1px solid #b8cbe3}
+.row button{flex:1 1 155px}
+#hint,#sample,#next,#back{min-width:0}#student{text-align:left}#start label{text-align:left}.domino-connect{margin:8px auto;width:100%;max-width:230px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f0b900;outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed}.connect-select{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 34px 10px 12px;border:2px solid #286fc0;border-radius:12px;background:#286fc0;color:#fff;font-weight:850;font-size:1rem;text-align:center;cursor:pointer;appearance:auto}.connect-select option{background:#fff;color:#1d2940;font-weight:600}input[type=text],textarea,select{width:100%;padding:13px;border:2px solid #b8cbe3;border-radius:10px;font:inherit;font-size:1.08rem;color:var(--ink);background:white;text-align:center}
+select[data-d]{display:block;width:100%;min-width:0;min-height:54px;padding:12px 30px 12px 8px;border:2px solid #173568;background:#286fc0;color:#fff;font-weight:900;font-size:1rem;border-radius:12px;cursor:pointer;box-shadow:0 2px 6px #17356818;text-align:center;text-align-last:center;white-space:nowrap;appearance:auto}
+select[data-d]:focus{outline:3px solid #ffd45a;outline-offset:2px}
+select[data-d] option{font-weight:700;color:#1d2940;background:#fff}textarea{min-height:100px;resize:vertical;line-height:1.6;text-align:left}label{display:block;font-weight:700;margin:12px 0 6px}
+.prompt{background:#f3f8ff;border-left:4px solid var(--blue);padding:14px;border-radius:10px;margin:12px 0}.tip{background:#fff8df;border:1px solid #f0df9e;padding:12px;border-radius:10px;margin:10px 0}
+.progress{height:9px;background:#e6edf7;border-radius:99px;overflow:hidden;flex:1;min-width:120px}.bar{height:100%;background:var(--gold);width:0}.hidden{display:none!important}.feedback{background:#f1f6fc;padding:14px;border-radius:12px;margin:12px 0}.good{color:var(--green);font-weight:800}
+.domino select{display:block;width:100%;min-height:58px;padding:12px 34px 12px 12px;background:#1f65b5;color:#fff;border:2px solid #174b88;border-radius:10px;font-size:1.08rem;font-weight:850;text-align:center;text-align-last:center;cursor:pointer;box-shadow:0 3px 0 #174b88}
+.domino select option{background:#fff;color:#1d2940;font-weight:700}
+#task .grid .tile b{font-size:1.2rem}
+#synref .tile{font-size:1.08rem}
+#synref .tile b{display:block;font-size:1.2rem;color:#173568;margin-bottom:4px}
+#task label{font-size:1.08rem;line-height:1.45}
+#task .choice{font-size:1.12rem;font-weight:800;text-align:center}
+.level{font-size:.78rem;letter-spacing:.08em;color:#d19a00;font-weight:850}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.synonym-reference{display:grid;grid-template-columns:1fr;gap:10px}.synonym-reference .tile{display:block;border:1px solid var(--line);border-left:5px solid var(--blue);background:#f7faff;padding:14px;border-radius:12px}.synonym-reference .tile b{display:block;margin-bottom:4px;color:var(--navy)}.tile{background:#f7faff;border:1px solid var(--line);border-radius:13px;padding:16px;text-align:center;font-size:1.12rem;line-height:1.5}.choice{display:inline-block;padding:10px 13px;margin:5px;border:2px solid #cbd8e9;border-radius:12px;background:#fff;cursor:pointer}.choice.selected{border-color:var(--blue);background:#eaf2fc}.domino{display:grid;grid-template-columns:1fr;border:2px solid #7d91ad;border-radius:12px;overflow:hidden;margin:6px 0;background:#fff}.domino span{padding:16px 10px;text-align:center;font-size:1.2rem;font-weight:800;display:flex;align-items:center;justify-content:center;min-height:62px}.domino span+span{border-left:0;border-top:2px solid #7d91ad;background:#f5f8fc;min-width:0;padding:10px;width:100%}.domino-connect{display:block;width:100%;min-width:100%;min-height:58px;padding:12px 10px;border:0;border-radius:10px;background:#174f9b;color:#fff;font-size:1.05rem;font-weight:900;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 0 #10386d;display:flex;align-items:center;justify-content:center;text-align:center}.domino-connect:hover{background:#103f80}.domino-connect:focus-visible{outline:4px solid #ffd45a;outline-offset:3px}.domino-options{display:none;grid-template-columns:1fr;gap:6px;margin-top:8px}.domino-options.open{display:grid}.domino-option{width:100%;min-height:44px;background:#fff;color:#173568;border:2px solid #b8cbe3;border-radius:9px;font-weight:750;text-align:center}.domino-option:hover,.domino-option:focus-visible{background:#eaf2fc;border-color:#286fc0}.domino-answer{display:block;margin-top:7px;min-height:22px;text-align:center;font-weight:800;color:#173568;overflow-wrap:anywhere}.crossrow{display:grid;grid-template-columns:repeat(10,30px);gap:3px;margin:4px 0}.cell{height:30px;border:1px solid #9aabc0;border-radius:4px;text-align:center;font-weight:800}.cell.key{background:#ffe9a6}.cell.off{background:#253a5e;border-color:#253a5e}
+footer{text-align:center;color:#718096;padding:20px;font-size:.85rem}@media(max-width:520px){main{padding:10px}.card{padding:15px}.crossrow{grid-template-columns:repeat(10,minmax(20px,1fr))}.cell{height:27px}
+.row{align-items:stretch}
+.row button{flex:1 1 100%;width:100%;margin:5px 0;min-height:50px}
+.hero .tag{margin:4px 2px}
+}
+@media print{button{display:none}.card{box-shadow:none}.hero{background:#fff;color:#111;border:1px solid #aaa}.hero p{color:#333}}
+
+/* Подредено домино: една плочка на ред, без празни колони */
+.domino-list{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.domino-card{padding:12px 16px}
+.domino{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:14px;border:0;margin:0;overflow:visible}
+.domino-word{display:flex;align-items:center;justify-content:center;min-height:58px;padding:10px;border:2px solid #9aabc0;border-radius:10px;background:#f5f8fc;font-size:1.2rem;font-weight:850;text-align:center;overflow-wrap:anywhere}
+.domino-action{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.domino-connect{width:100%;min-width:0;max-width:260px;margin:0 auto}
+.domino-answer{min-height:0;margin:0;font-size:1.05rem}
+.domino-options{max-width:560px;margin:10px auto 0}
+[data-c]{text-align:left!important;text-align-last:left}
+@media(max-width:520px){.domino{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.domino-word{font-size:1.05rem;padding:8px}.domino-card{padding:10px}}
+</style></head><body>
+<noscript><p style="padding:16px;text-align:center">Играта изисква включен JavaScript. Отвори линка в Chrome или Safari.</p></noscript><main>
+<header class="hero"><div class="level">ИНТЕРАКТИВНО ЕЗИКОВО АТЕЛИЕ</div><h1>🧠 Мисли, откривай, създавай!</h1><p>Синоними • Антоними • Омоними</p><p>Пъзели, домино, езикови мисии и най-вече самостоятелно разследване на омоними.</p><span class="tag">🧩 Пъзел</span><span class="tag">🁢 Домино</span><span class="tag">✍️ Отворени задачи</span></header>
+<section class="card" id="start"><h2>Добре дошъл!</h2><p>Изпълнявай различни мисии. При отворените задачи обяснявай как си стигнал до отговора. Примерите за самопроверка не са единствените възможни решения.</p><div class="tip">Работата се пази в този браузър, не се изпраща автоматично. Накрая можеш да я отпечаташ или запазиш като PDF.</div><label>Име на участника (по желание)</label><input id="student" type="text" placeholder="Име и фамилия"><div style="display:flex;justify-content:center;margin-top:18px"><button onclick="begin()" style="min-width:220px">Започни →</button></div></section>
+<section class="card hidden" id="game"><div class="row"><div><div class="level" id="lv"></div><h2 id="heading"></h2></div><span class="muted" id="count"></span></div><div class="row"><div class="progress"><div class="bar" id="bar"></div></div><span class="small muted" id="progressText"></span></div><div id="task"></div><details class="card" id="synrefbox"><summary><b>📚 Справочник със синоними</b></summary><p class="muted small">Думите от материалите са събрани тук за задачите, в които са нужни.</p><div id="synref" class="synonym-reference"></div></details><div id="fb" class="feedback hidden"></div><div class="row"><button class="alt" id="back" onclick="goBack()">← Назад</button><button class="alt" id="hint" onclick="showHint()">Подсказка</button><button id="sample" onclick="showSample()">Пример за самопроверка</button><button id="next" class="hidden" onclick="goNext()">Следваща мисия →</button></div><div style="text-align:center"><button class="alt" onclick="resetAll(this)">Отначало</button></div></section>
+<section class="card hidden" id="end"><h2>🌟 Езиковото ателие е завършено!</h2><p id="who"></p><h3>Твоите отговори</h3><div id="review"></div><button onclick="window.print()">Запази / отпечатай като PDF</button><button class="alt" onclick="resetAll(this)">Отначало</button></section>
+<footer>Чети внимателно. Мисли самостоятелно. Доказвай с думи.</footer></main>
+<script>
+const synonymSets=[
+["Смея се","кикотя се • подсмихвам се • хиля се • прихвам"],
+["Говоря","приказвам • беседвам • разговарям • разказвам • обяснявам • шепна • мълвя"],
+["Ядосан","гневен • вбесен • раздразнен • изнервен • разярен • кипнал • възмутен"],
+["Малък","дребен • мъничък • миниатюрен • компактен • нищожен"],
+["Храня се","ям • папкам • плюскам • нагъвам • тъпча се • закусвам • обядвам • вечерям"],
+["Горещ","топъл • жарък • сгорещен • парещ • врял • нагорещен • огнен"],
+["Тъжен","унил • омърлушен • нещастен • опечален • сломен • посърнал • потиснат • меланхоличен"],
+["Изморен","отпаднал • изнемощял • изцеден • капнал • скапан • смазан • каталясал"],
+["Студен","хладен • леден • мразовит • вкочанен • замръзнал"],
+["Спя","дремвам • отдъхвам • почивам • заспивам • сънувам"],
+["Скучен","безинтересен • еднообразен • монотонен • досаден • отегчителен • безличен"],
+["Гледам","виждам • възприемам • съзирам • забелязвам • зървам • съзерцавам • наблюдавам"],
+["Красив","прекрасен • чудесен • великолепен • прелестен • пленителен • изящен • възхитителен"],
+["Щастлив","радостен • весел • усмихнат • въодушевен • възторжен • жизнерадостен"]
+];
+const tasks=[
+{title:"🧩 Синонимен пъзел – открий гнездото",type:"puzzle",intro:"Избери синонимното гнездо, към което принадлежи всяка дума. Натисни думите, за да ги преместиш в подходящата група.",words:["мълвя","капнал","жарък","въодушевен","наблюдавам","мъничък","опечален","прихвам"],groups:["МАЛЪК","ТЪЖЕН","СМЕЯ СЕ","ГЛЕДАМ","ЩАСТЛИВ","ГОВОРЯ","ИЗМОРЕН","ГОРЕЩ"],correct:[5,6,7,4,3,0,1,2],hint:"Вслушай се в значението и си припомни 14-те синонимни гнезда от картите.",sample:"мълвя–говоря; капнал–изморен; жарък–горещ; въодушевен–щастлив; наблюдавам–гледам; мъничък–малък; опечален–тъжен; прихвам–смея се."},
+{title:"🁢 Синонимно домино",type:"domino",intro:"Свържи всяка дума с подходящ синоним. Избери от падащото меню. Някои думи имат повече от един възможен синоним, тук търсим най-точната връзка.",pairs:[["разярен","ядосан"],["мразовит","студен"],["изящен","красив"],["дремвам","спя"],["досаден","скучен"],["разговарям","говоря"]],hint:"Потърси думата от същото синонимно гнездо, а не противоположна по значение.",sample:"разярен–ядосан; мразовит–студен; изящен–красив; дремвам–спя; досаден–скучен; разговарям–говоря."},
+{title:"Кръстословица със скрита дума",type:"cross",intro:"Реши определенията. Първата буква на всеки отговор ще разкрие скритата дума.",rows:[["Част от растение, която често пожълтява през есента.","ЛИСТ"],["Път за движение в населено място.","УЛИЦА"],["Част от лицето, с която усещаме миризми.","НОС"],["Пътечка между цветни лехи.","АЛЕЯ"]],key:"ЛУНА",hint:"Първите букви на отговорите образуват думата „ЛУНА“.",sample:"лист, улица, нос, алея. Първите букви образуват „ЛУНА“."},
+{title:"Омоними – разследване №1: КОСА",type:"open",intro:"Прочети внимателно: А) „Момичето сплете дългата си коса.“ Б) „Косачът наточи косата, преди да излезе на ливадата.“",qs:["Какво означава „коса“ в изречение А? Опиши със свои думи.","Какво означава думата в изречение Б?","Посочи поне две езикови улики, които ти помогнаха да различиш значенията.","Можеш ли да измислиш трето изречение с една от двете значения?","Според теб защо това са омоними, а не просто две употреби на една и съща идея?"],hint:"В едното изречение думата назовава част от човешкото тяло, а в другото – предмет за косене.",sample:["Коса на главата – човешка коса.","Коса – земеделски инструмент за косене.","„сплете“, „дългата си“; „наточи“, „ливада“.","Например: Вятърът развя дългата ѝ коса.","Значенията са различни и несвързани." ]},
+{title:"Омоними – разследване №2: ПРЪСТ",type:"open",intro:"А) „След дъжда черната пръст в градината стана мека.“ Б) „Детето си поряза пръста с лист хартия.“",qs:["Обясни значението на „пръст“ в изречение А.","Обясни значението в изречение Б.","Кои думи в изреченията са смислови улики?","Напиши две свои изречения, така че във всяко „пръст“ да има различно значение.","Как би обяснил на по-малък ученик как да познае кое значение е използвано?"],hint:"Помисли какво може да се копае в градината и какво може да се пореже с лист хартия.",sample:["Пръст – почва/земя.","Пръст – част от ръката.","„градина“, „черна“, „мека“; „поряза“, „лист хартия“.","Пример: Засадих цвете в плодородна пръст. / На пръста ми има малка драскотина.","Контекстът – останалите думи и ситуацията – подсказва значението."]},
+{title:"Омоними – разследване: ГРАД",type:"open",intro:"Прочети: А) „Нашият град е край река.“ Б) „През юли падна едър град.“",qs:["Какво означава „град“ в изречение А?","Какво означава „град“ в изречение Б?","Кои думи в двете изречения ти помогнаха да разбереш значенията?","Състави две свои изречения с двете значения на „град“."],hint:"В първото изречение става дума за населено място, а във второто – за ледени зърна, които падат от облаците.",sample:["Град – населено място.","Град – ледени зърна, които падат от облаците.","„край река“, „нашият“; „през юли“, „падна едър“.","Отговорът е личен; важно е контекстът да показва значението."]},
+{title:"Омоними – разследване: СИН",type:"open",intro:"Прочети: А) „Синът на Мария е ученик.“ Б) „Синьото небе е ясно.“",qs:["Какво означава „син“ в изречение А?","Какво означава „син“ в изречение Б?","Кои думи ти помагат да различиш значенията?","Състави две свои изречения с тези значения."],hint:"В първото изречение думата назовава роднинска връзка, а във второто – цвят.",sample:["Син – дете от мъжки пол спрямо родителите си.","Син – цвят.","„синът“, „Мария“, „ученик“; „небе“, „синьото“.","Отговорът е личен; използвай ясни контекстни улики."]},
+{title:"Омоними – разследване: МЕД",type:"open",intro:"Прочети: А) „Пчелите събраха мед.“ Б) „Медта е метал с червеникав цвят.“",qs:["Какво означава „мед“ в изречение А?","Какво означава „мед“ в изречение Б?","Кои думи в изреченията ти помогнаха?","Състави свои изречения, които показват двете значения."],hint:"Едното значение е свързано с пчелите и храната, а другото – с метал.",sample:["Мед – сладък пчелен продукт.","Мед – метал (мед).","„пчелите“, „събраха“; „метал“, „червеникав“.","Отговорът е личен; покажи ясно и двете значения."]},
+{title:"Омоними – разследване: ВИЛА",type:"open",intro:"Прочети: А) „През лятото почиваме във вила.“ Б) „Фермерът работеше с вила.“",qs:["Какво означава „вила“ в изречение А?","Какво означава „вила“ в изречение Б?","Открий думите-улики, които ти помагат.","Състави две свои изречения с думата „вила“."],hint:"В първото изречение става дума за къща за почивка, а във второто – за земеделски инструмент с дълги зъбци.",sample:["Вила – къща за почивка.","Вила – земеделски инструмент за работа със сено.","„лятото“, „почиваме“; „фермерът“, „работеше“.","Отговорът е личен; контекстът трябва да показва кое значение имаш предвид."]},
+{title:"Омоними – разследване: ТОК",type:"open",intro:"Прочети: А) „Токът спря по време на бурята.“ Б) „Токът на обувката се счупи.“",qs:["Какво означава „ток“ в изречение А?","Какво означава „ток“ в изречение Б?","Кои думи в изреченията ти помагат да разбереш значението?","Състави две свои изречения с думата „ток“."],hint:"В първото изречение става дума за електричество, а във второто – за част от обувката под петата.",sample:["Ток – електрическа енергия.","Ток – повдигнатата част на обувката под петата.","„спря“, „бурята“; „обувката“, „счупи“.","Отговорът е личен; използвай думи, които ясно подсказват значението."]},
+{title:"Омоними – твоята собствена загадка",type:"open",intro:"Избери една от думите „град“, „син“, „мед“, „вила“ или „ток“ и измисли загадка за съученик.",qs:["Коя дума избираш?","Напиши две изречения с различните ѝ значения.","Посочи думите-улики във всяко изречение.","Напиши отговорите на загадката и обясни двете значения."],hint:"Не назовавай директно значението. Остави контекстът да насочи съученика.",sample:["Изборът е твой.","Състави две различни изречения.","Посочи думите, които подсказват контекста.","Обяснението трябва ясно да различава двете значения."]},
+{title:"Омоними – детектив на контекста",type:"open",intro:"Прочети изреченията и открий коя дума може да има различни значения: „Ключът за входната врата е в джоба ми.“ / „Ключът към загадката е в последното изречение.“",qs:["Какво означава „ключ“ в първото изречение?","Какво означава „ключ“ във второто?","Смяташ ли, че тук значенията са напълно несвързани, или второто е преносна употреба? Обоснови се.","Сравни тази двойка с „коса“ и „пръст“. Коя разлика забелязваш?","Създай собствена двойка изречения с дума, която има две значения, и подчертай уликите."],hint:"Не всяка дума с няколко значения е омоним. При многозначната дума значенията обикновено са свързани.",sample:["Предмет за отключване на врата.","Най-важната насока/решение.","Това често се разглежда като преносно, свързано значение, а не като типичен омоним.","При „коса“ и „пръст“ значенията са несвързани; при „ключ“ връзката е метафорична.","Пример: „Майсторът смени главата на чука.“ / „Главата на семейството посрещна гостите.“ Обясни контекста и внимателно обсъди дали това е омонимия или многозначност."]},
+{title:"Омоними – създай загадка за съученик",type:"open",intro:"Ти си авторът! Измисли загадка, в която съученикът трябва да открие значението на една дума само по контекста.",qs:["Избери дума с две различни значения. Запиши я.","Състави две кратки изречения с тази дума – по едно за всяко значение.","Подчертай или запиши думите-улики, които насочват към значенията.","Напиши верния отговор и обясни защо двете значения са различни.","Как би направил загадката по-трудна, без да я направиш неразбираема?"],hint:"Можеш да използваш коса, пръст, лист, град, син, мед, вила или ток, но опитай и със своя дума.",sample:["Пример: „Листът на розата е зелен.“ / „Попълних листа за кандидатстване.“","Улики: „роза“, „зелен“; „попълних“, „кандидатстване“.","Първото е лист на растение, второто – лист хартия.","За по-трудна загадка използвай по-малко очевидни улики, но остави достатъчно контекст."]},
+{title:"Синоними – редакторска работилница",type:"open",intro:"Използвай справочника със синоними в играта. „Момчето беше тъжно. То изглеждаше тъжно и вървеше с тъжна походка.“",qs:["Предложи поне три синонима на „тъжен“ от материалите.","Препиши текста, като замениш повторенията с точни думи.","Обясни защо избраните думи подхождат на контекста. Има ли разлика в силата на чувството?","Избери друго гнездо от картите и състави изречение с два негови синонима."],hint:"От справочника: унил, омърлушен, опечален, посърнал, потиснат, меланхоличен.",sample:["Например: унил, посърнал, опечален.","Момчето беше унило. То изглеждаше потиснато и вървеше с печална походка.","Думите имат различни нюанси и не са напълно взаимозаменяеми.","Пример: Туристът беше капнал и изнемощял."]},
+{title:"Антоними – обърни смисъла",type:"open",intro:"Промени изреченията, като използваш подходящи антоними.",qs:["„Денят беше горещ.“ Замени „горещ“ с антоним и напиши новото изречение.","„Момичето беше щастливо.“ Напиши изречение с противоположно значение.","Създай две свои двойки антоними от темите в справочника със синоними.","Обясни разликата между синоними и антоними със собствен пример."],hint:"Горещ – студен; щастлив – нещастен/тъжен; красив – грозен; малък – голям.",sample:["Денят беше студен.","Момичето беше тъжно/нещастно.","Например красив–грозен; малък–голям.","Синонимите са близки по значение, а антонимите са противоположни."]}
+];
+let idx=0,answers={},started=false,resetting=false;
+const KEY='ezikovo-atelie-5-v1';
+function persist(){if(!started||resetting)return;try{localStorage.setItem(KEY,JSON.stringify({idx:idx,answers:answers,name:student.value}))}catch(e){}}
+function resetAll(btn){if(!btn.dataset.sure){btn.dataset.sure='1';btn.textContent='Натисни отново, за да изтриеш всичко';setTimeout(()=>{delete btn.dataset.sure;btn.textContent='Отначало'},4000);return}resetting=true;try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+function begin(){started=true;start.classList.add('hidden');game.classList.remove('hidden');render();persist();window.scrollTo(0,0)}
+function dominoOptionOrder(row,pairs){
+ const correctPositions=[3,0,5,1,4,2];
+ const correctIndex=row;
+ const others=pairs.map((_,i)=>i).filter(i=>i!==correctIndex);
+ const shift=(row*2+1)%others.length;
+ const rotated=others.slice(shift).concat(others.slice(0,shift));
+ const order=rotated.slice();
+ order.splice(correctPositions[row],0,correctIndex);
+ return order.map(i=>pairs[i]);
+}
+function render(){let t=tasks[idx];document.getElementById('back').classList.toggle('hidden',idx===0);lv.textContent='МИСИЯ '+(idx+1)+' / '+tasks.length;heading.textContent=t.title;count.textContent=(idx+1)+' от '+tasks.length;bar.style.width=(idx/tasks.length*100)+'%';progressText.textContent='Работи със собствените си думи';fb.classList.add('hidden');next.classList.remove('hidden');sample.classList.remove('hidden');hint.disabled=false;
+let h='<p>'+t.intro+'</p>';
+if(t.type==='puzzle'){h+='<div class="grid">'+t.words.map((w,i)=>`<div class="tile"><b>${w}</b><select data-p="${i}"><option value="">Избери синонимно гнездо</option>${t.groups.map((g,j)=>`<option value="${j}" ${answers[idx+'-'+i]===String(j)?'selected':''}>${g}</option>`).join('')}</select></div>`).join('')+'</div>'}
+if(t.type==='domino'){h+='<p class="muted">Натисни бутона „СВЪРЖИ“ и избери думата, която е синоним.</p><div class="domino-list">'+t.pairs.map((p,i)=>`<div class="tile domino-card"><div class="domino"><span class="domino-word">${p[0]}</span><div class="domino-action"><button type="button" class="domino-connect" aria-expanded="false" aria-controls="domino-options-${i}" data-open-domino="${i}">СВЪРЖИ</button><div class="domino-answer" id="domino-answer-${i}">${esc(answers[idx+'-'+i]||'')}</div></div></div><div class="domino-options" id="domino-options-${i}">${dominoOptionOrder(i,t.pairs).map(x=>`<button type="button" class="domino-option" data-choice="${i}" data-value="${x[1]}">${x[1]}</button>`).join('')}</div></div>`).join('')+'</div>'}
+if(t.type==='cross'){h+='<div class="tip">Въведи отговорите по ред. След това сравни първите букви със скритата дума.</div>'+t.rows.map((r,i)=>`<label>${i+1}. ${r[0]}</label><input type="text" data-c="${i}" placeholder="Отговор" value="${esc(answers[idx+'-'+i]||'')}">`).join('')+'<p><b>Скритата дума:</b> <span id="secret">_ _ _ _</span></p>'}
+if(t.type==='open'){h+='<h3>Твоето разследване – отговори подробно</h3>'+t.qs.map((q,i)=>`<label>${i+1}. ${q}</label><textarea data-a="${i}" placeholder="Обясни, дай пример, посочи улики...">${esc(answers[idx+'-'+i]||'')}</textarea>`).join('')}
+task.innerHTML=h;
+if(t.type==='domino'){
+ task.querySelectorAll('[data-open-domino]').forEach(btn=>btn.addEventListener('click',()=>{
+  const menu=document.getElementById('domino-options-'+btn.dataset.openDomino);
+  const isOpen=menu.classList.toggle('open'); btn.setAttribute('aria-expanded',String(isOpen));
+ }));
+ task.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{
+  const i=btn.dataset.choice, value=btn.dataset.value;
+  answers[idx+'-'+i]=value;
+  document.getElementById('domino-answer-'+i).textContent=value;
+  const menu=document.getElementById('domino-options-'+i); menu.classList.remove('open');
+  task.querySelector(`[data-open-domino="${i}"]`).setAttribute('aria-expanded','false');
+ }));
+}
+document.getElementById('synref').innerHTML=synonymSets.map(s=>`<div class="tile"><b>${s[0]}:</b><br>${s[1]}</div>`).join('');
+document.getElementById('synrefbox').classList.toggle('hidden', ![0,1,13,14].indexOf(idx)>=0);
+task.querySelectorAll('textarea').forEach((el)=>el.addEventListener('input',()=>answers[idx+'-'+el.dataset.a]=el.value));
+if(t.type==='cross')task.querySelectorAll('[data-c]').forEach(el=>el.addEventListener('input',()=>{let s=[...task.querySelectorAll('[data-c]')].map(x=>(x.value.trim()[0]||'_').toLocaleUpperCase('bg-BG')).join(' ');document.getElementById('secret').textContent=s}));
+}
+function showHint(){fb.classList.remove('hidden');fb.innerHTML='<b>Подсказка:</b> '+tasks[idx].hint;hint.disabled=true}
+function showSample(){let t=tasks[idx];fb.classList.remove('hidden');fb.innerHTML='<b>Пример за самопроверка</b><p class="muted">Това е възможен вариант, не единствен правилен отговор.</p>'+(Array.isArray(t.sample)?t.sample.map((x,i)=>`<p>${i+1}. ${x}</p>`).join(''):'<p>'+t.sample+'</p>')+'<div class="tip">Провери: обясних ли значението? Посочих ли контекстни улики? Дадох ли собствен пример?</div>';next.classList.remove('hidden');sample.classList.add('hidden')}
+function saveCurrent(){let t=tasks[idx];
+ if(t.type==='open')t.qs.forEach((q,i)=>{const el=task.querySelector(`[data-a="${i}"]`);if(el)answers[idx+'-'+i]=el.value});
+ if(t.type==='puzzle')t.words.forEach((w,i)=>{const el=task.querySelector(`[data-p="${i}"]`);if(el)answers[idx+'-'+i]=el.value});
+ if(t.type==='cross')t.rows.forEach((w,i)=>{const el=task.querySelector(`[data-c="${i}"]`);if(el)answers[idx+'-'+i]=el.value});
+ if(t.type==='domino')t.pairs.forEach((w,i)=>{const el=task.querySelector(`#domino-answer-${i}`);if(el)answers[idx+'-'+i]=el.textContent.trim()});
+}
+function goBack(){if(idx===0)return;saveCurrent();idx--;render();persist();window.scrollTo(0,0)}
+function goNext(){saveCurrent();let t=tasks[idx];
+idx++;window.scrollTo(0,0);if(idx<tasks.length){render();persist();return}persist();showEnd()}
+function showEnd(){game.classList.add('hidden');end.classList.remove('hidden');let n=student.value.trim();who.textContent=n?'Браво, '+n+'! Ето обобщение на работата ти.':'Браво! Ето обобщение на работата ти.';review.innerHTML=tasks.map((t,i)=>`<div class="tile"><b>${i+1}. ${t.title}</b>${(t.qs||[]).map((q,j)=>`<p><b>${q}</b><br>${esc(answers[i+'-'+j]||'Няма въведен отговор')}</p>`).join('')}${t.type!=='open'?'<p class="muted">Интерактивна задача – прегледай въведените решения в самата игра.</p>':''}</div>`).join('')}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+['input','change','click'].forEach(ev=>game.addEventListener(ev,()=>setTimeout(()=>{if(idx<tasks.length){saveCurrent();persist()}},0)));
+student.addEventListener('input',persist);
+(function(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!d)return;
+ started=true;answers=d.answers||{};idx=d.idx||0;student.value=d.name||'';start.classList.add('hidden');
+ if(idx<tasks.length){game.classList.remove('hidden');render()}else showEnd()})();
+</script></body></html>
