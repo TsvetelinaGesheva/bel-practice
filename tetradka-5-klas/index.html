@@ -311,8 +311,13 @@ function reveal(){
  document.getElementById('keyBtn').textContent='Ключът е показан';
  document.getElementById('keyBtn').disabled=true;
 }
-function resetAll(){document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('input[type=text],textarea').forEach(x=>x.value='');document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback'});document.querySelectorAll('.key').forEach(x=>x.remove());document.getElementById('keyBtn').textContent='Ключ за проверка – след всички задачи';updateCompletion()}
-document.addEventListener('input',updateCompletion);
-document.addEventListener('change',updateCompletion);
+const KEY='tetradka-5-klas-v1';
+function allFields(){return [...document.querySelectorAll('main input[type="text"], main textarea')]}
+function saveWork(){try{const r={};document.querySelectorAll('main input[type="radio"]:checked').forEach(x=>{r[x.name]=x.value});localStorage.setItem(KEY,JSON.stringify({t:allFields().map(x=>x.value),r:r}))}catch(e){}}
+function loadWork(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return;allFields().forEach((x,i)=>{if(typeof d.t[i]==='string')x.value=d.t[i]});Object.keys(d.r||{}).forEach(n=>{const el=document.querySelector('input[name="'+n+'"][value="'+d.r[n]+'"]');if(el)el.checked=true})}catch(e){}}
+function resetAll(){try{localStorage.removeItem(KEY)}catch(e){}document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('input[type=text],textarea').forEach(x=>x.value='');document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback'});document.querySelectorAll('.key').forEach(x=>x.remove());document.getElementById('keyBtn').textContent='Ключ за проверка – след всички задачи';updateCompletion()}
+document.addEventListener('input',()=>{updateCompletion();saveWork()});
+document.addEventListener('change',()=>{updateCompletion();saveWork()});
+loadWork();
 updateCompletion();
 </script></body></html>
