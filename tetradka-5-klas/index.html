@@ -1,1 +1,318 @@
 <!DOCTYPE html>
+<html lang="bg"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дигитална работна тетрадка по български език, 5. клас</title>
+<style>
+:root{--navy:#20344b;--red:#b64a36;--gold:#e4b85c;--bg:#f4f1eb;--paper:#fffdf9;--ink:#293443;--muted:#697586;--line:#ded8ce;--green:#18794e;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:28px 18px 24px;border-bottom:6px solid var(--gold)}.wrap{max-width:1000px;margin:auto}h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.2;margin:0 0 8px}header p{margin:0;color:#e4eaf0}
+main{max-width:1000px;margin:auto;padding:18px 14px 60px}.tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:16px;position:sticky;top:0;background:#f4f1ebed;padding:10px 0;z-index:5}
+button{border:0;border-radius:10px;background:var(--navy);color:white;font-weight:700;padding:10px 14px;cursor:pointer}button.alt{background:#e5e9ee;color:var(--navy)}button:focus,input:focus,textarea:focus{outline:3px solid #9cc4ef;outline-offset:2px}
+.score{margin-left:auto;background:white;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700}
+.cover{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px 20px;margin-bottom:16px}.cover h2{margin:0;color:var(--red)}.cover p{margin:5px 0 0;color:var(--muted)}
+.unit{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:17px 0;overflow:hidden;box-shadow:0 4px 14px #25354a0a}
+.unithead{background:#efe8dc;padding:15px 20px;border-bottom:1px solid var(--line)}.unithead .num{color:var(--red);font-weight:900;font-size:1.7rem;margin-right:8px}.unithead h2{display:inline;margin:0;font-size:1.3rem}
+.task{padding:18px 20px;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task h3{margin:0 0 9px;font-size:1.04rem}.taskno{color:var(--red);font-weight:900;margin-right:6px}.task p{margin:7px 0}.hint{font-size:.9rem;color:var(--muted)}
+label.field{display:block;font-weight:650;margin:9px 0 4px}input[type=text],textarea{width:100%;border:1px solid #c9c4ba;border-radius:9px;padding:10px 12px;font:inherit;background:white;color:var(--ink)}textarea{min-height:75px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.entry{background:#f8f6f1;border:1px solid #e6e0d6;padding:10px;border-radius:10px}
+.choices{display:grid;gap:7px;margin:10px 0}.choice{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:white}.choice input{margin-top:5px}
+.feedback{font-weight:700;min-height:1.4em;margin-top:7px}.good{color:var(--green)}.wrong{color:var(--bad)}
+.key{display:none;margin-top:9px;padding:10px 12px;border-left:4px solid var(--green);background:#edf6f0;border-radius:6px}.key.visible{display:block}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.word{padding:5px 11px;background:#fff;border:1px solid #d5cfc4;border-radius:7px;box-shadow:0 2px 0 #e9e3d8}.plainword{padding:5px 0;background:transparent;border:0;box-shadow:none;border-radius:0}
+.schema{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:9px 0}.shape{display:inline-block;width:31px;height:24px;background:#bd4938}.triangleL{clip-path:polygon(0 50%,100% 0,100% 100%)}.triangleR{clip-path:polygon(100% 50%,0 0,0 100%)}.circle{width:25px;height:25px;border-radius:50%}.line{color:#8a8a8a}
+table{width:100%;border-collapse:collapse;margin:8px 0}td,th{border:1px solid var(--line);padding:8px;text-align:left}th{background:#f0ece4}
+footer{text-align:center;color:var(--muted);padding:22px}
+@media print{body{background:white}.tools{display:none}.unit{break-inside:avoid;box-shadow:none}}
+
+.instruction{margin:12px 0;padding:12px 14px;border:2px solid #b7791f;border-left-width:6px;border-radius:8px;background:#fff8e7;color:#553b12;line-height:1.5}
+.instruction b{letter-spacing:.02em}
+
+/* Декоративно оформление – не променя текста и съдържанието на упражненията */
+body{
+  background:
+    radial-gradient(circle at 12px 12px,#d8cdbb55 1.2px,transparent 1.4px) 0 0/24px 24px,
+    linear-gradient(135deg,#f7f3eb,#f0eee8);
+}
+header{
+  position:relative;overflow:hidden;
+  background:linear-gradient(115deg,#20344b 0%,#2d4b68 72%,#355b73 100%);
+}
+header:after{display:none}
+.cover{
+  position:relative;overflow:hidden;
+  background:linear-gradient(110deg,#fffdf9 0%,#fffdf9 78%,#f8f0df 100%);
+  border-top:4px solid var(--gold);
+}
+.cover:after{
+  content:"✎";
+  position:absolute;right:18px;bottom:-17px;
+  color:#d9bd83;font-size:4.2rem;opacity:.25;
+  transform:rotate(-18deg);pointer-events:none;
+}
+.unit{position:relative}
+.unithead{
+  position:relative;
+  background:linear-gradient(100deg,#efe8dc,#f7f1e7);
+}
+.unithead:after{
+  content:"❖";
+  position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  color:#c49b4b;font-size:1.55rem;opacity:.75;pointer-events:none;
+}
+.task{
+  position:relative;
+  background:linear-gradient(90deg,#fffdf9 0%,#fffdf9 97%,#fbf7ef 100%);
+}
+.task h3{ text-decoration:underline;text-decoration-color:#e7d5ad;text-decoration-thickness:2px;text-underline-offset:4px}
+.taskno{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:1.65rem;height:1.65rem;border-radius:50%;
+  background:#f7e9d8;color:#a33f31;
+}
+.entry{box-shadow:0 2px 7px #25354a0a}
+button{box-shadow:0 3px 0 #152638;transition:transform .15s ease,box-shadow .15s ease}
+button:hover{transform:translateY(-1px);box-shadow:0 4px 0 #152638}
+button:active{transform:translateY(1px);box-shadow:0 1px 0 #152638}
+@media print{
+  body{background:white}
+  header:after,.cover:after,.unithead:after{display:none}
+}
+
+
+/* Finomítás a címsorhoz: középre rendezve, csillagok nélkül */
+header .wrap{text-align:center}
+header h1{
+  max-width:860px;
+  margin:0 auto 10px;
+  text-align:center;
+  text-wrap:balance;
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+  line-height:1.24;
+  font-size:clamp(1.45rem,3.3vw,2.15rem);
+}
+header p{text-align:center}
+header:after{display:none!important;content:none!important}
+
+</style></head>
+<body>
+<header><div class="wrap"><h1>Дигитална работна тетрадка по български език, 5. клас</h1><p>Морфемен анализ. Правопис и правоговор на морфемите</p></div></header>
+<main>
+<div class="tools">
+<button onclick="check()">Провери задачите</button><button class="alt" id="keyBtn" onclick="reveal()" disabled="">Ключ за проверка – след всички задачи</button><button class="alt" onclick="resetAll()">Започни отначало</button><span class="score" id="score">Попълнени: 0%</span>
+</div>
+<div class="cover"><h2>Как се работи?</h2><p>Реши всички упражнения от двата раздела. Попълни полетата и избери отговор във всяка задача. След като всички задачи са попълнени, ще се отключи ключът за проверка. Свободните и творческите отговори се обсъждат и проверяват от учител.</p><p id="completion" class="hint">Ключът е заключен. Попълнени са 0 от 44 полета/избора.</p></div>
+
+<section class="unit">
+<div class="unithead"><h2>Морфемен анализ</h2></div>
+<div class="task"><h3><span class="taskno">1.</span>Прочетете текста и препишете в тетрадките си подчертаните глаголи в сегашно време. Направете им морфемен анализ.</h3>
+<p>Очите ни са приспособени към живота на сушата, което означава, че ако <u>плуваме</u> под вода без очила, ще виждаме размазано. Но децата от морското племе мокен, за които се <u>смята</u>, че се научават да плуват, преди да се научат да ходят, виждат достатъчно добре, за да <u>събират</u> раковини и миди от морското дъно. Може би е възможно всички ние да виждаме по-ясно под вълните, стига да се <u>научим</u>.</p>
+<p class="hint">От списание „Знание“, със съкращения</p>
+<div class="two">
+<div class="entry"><label class="field">плуваме</label><textarea data-answer="плув- корен; -а- наставка; -ме окончание"></textarea></div>
+<div class="entry"><label class="field">смята</label><textarea data-answer="смят- корен; -а наставка"></textarea></div>
+<div class="entry"><label class="field">събират</label><textarea data-answer="съ- представка; -бир- корен; -а- наставка; -т окончание"></textarea></div>
+<div class="entry"><label class="field">научим</label><textarea data-answer="на- представка; -уч- корен; -и- наставка; -м окончание"></textarea></div></div></div>
+
+<div class="task"><h3><span class="taskno">2.</span>Прочетете гатанката и направете морфемен анализ на подчертаните думи. Коя дума е отговор на гатанката? Напишете в тетрадките си нейни сродни думи и включете някои от тях в забавен текст.</h3>
+<p><i>Вързано върви,<br>отвързано стои.</i></p>
+<div class="two"><div class="entry"><label class="field">върви</label><input type="text" data-answer="върв- корен; -и наставка"></div><div class="entry"><label class="field">стои</label><input type="text" data-answer="сто- корен; -и наставка"></div></div>
+<label class="field">Отговор на гатанката</label><input type="text" data-answer="обувка">
+<label class="field">Сродни думи на „обувка“</label><textarea data-answer="обувам, събувам, преобувам, обувалка, обувен, обуване"></textarea>
+<label class="field">Забавен текст с някои от сродните думи</label><textarea placeholder="Състави кратък забавен текст..."></textarea>
+<div class="key">Примерни сродни думи: обувам, събувам, преобувам, обувалка, обувен, обуване.</div></div>
+
+<div class="task"><h3><span class="taskno">3.</span>Срещу всяка схема напишете дума с посочения морфемен състав. Включете тези думи в изречения.</h3>
+<div class="entry"><b>Корен – наставка – окончание</b><input type="text" data-answer="водна; младежи" placeholder="Напишете думите (примерите са два)"></div>
+<div class="entry"><b>Корен – окончание – определителен член</b><input type="text" data-answer="моливите; мостовете"></div>
+<div class="entry"><b>Представка – корен – наставка – окончание – определителен член</b><input type="text" data-answer="походката; построеното"></div>
+<label class="field">Изречения с думите</label><textarea placeholder="Състави изречения..."></textarea></div>
+
+<div class="task"><h3><span class="taskno">4.</span>Срещу всяка дума напишете други думи със същия морфемен състав.</h3>
+<div class="two">
+<div class="entry"><b>предсказвам</b><input type="text" data-answer="поизгледам; разпокъсам"></div>
+<div class="entry"><b>спортистът</b><input type="text" data-answer="младостта; лекарят"></div>
+<div class="entry"><b>земеделец</b><input type="text" data-answer="буреносен; плодороден"></div></div>
+<div class="key">Примерни думи: поизгледам, разпокъсам; младостта, лекарят; буреносен, плодороден.</div></div>
+
+<div class="task"><h3><span class="taskno">5.</span>В кой ред всяка дума се състои от представка, корен и окончание?</h3>
+<div class="choices">
+<label class="choice"><input type="radio" name="u11_5" value="А">А) разпалвам, откъсът, водач</label>
+<label class="choice"><input type="radio" name="u11_5" value="Б">Б) изходи, заплата, посока</label>
+<label class="choice"><input type="radio" name="u11_5" value="В">В) влизам, красива, паркове</label>
+<label class="choice"><input type="radio" name="u11_5" value="Г">Г) петте, шестата, деветка</label></div><div class="feedback" data-fb="u11_5"></div></div>
+
+<div class="task"><h3><span class="taskno">6.</span>Коя дума има две представки? Направете ѝ морфемен анализ.</h3>
+<div class="choices">
+<label class="choice"><input type="radio" name="u11_6" value="А">А) разпределителят</label>
+<label class="choice"><input type="radio" name="u11_6" value="Б">Б) подпечатвам</label>
+<label class="choice"><input type="radio" name="u11_6" value="В">В) пътешествие</label>
+<label class="choice"><input type="radio" name="u11_6" value="Г">Г) безнадеждността</label></div><div class="feedback" data-fb="u11_6"></div>
+<textarea data-answer="раз- представка; пре- представка; -дел- корен; -и- наставка; -тел- наставка; -ят определителен член" placeholder="Морфемен анализ на думата"></textarea></div>
+
+<div class="task"><h3><span class="taskno">7.</span>В кой ред има само сложни думи?</h3>
+<div class="choices">
+<label class="choice"><input type="radio" name="u11_7" value="А">А) тъмносин, светлочервен, зеленикъв</label>
+<label class="choice"><input type="radio" name="u11_7" value="Б">Б) дългоочакван, отрицателен, първоизточник</label>
+<label class="choice"><input type="radio" name="u11_7" value="В">В) подготвителен, самоподготовка, подготвям</label>
+<label class="choice"><input type="radio" name="u11_7" value="Г">Г) местоположение, законопроект, кинозвезда</label></div><div class="feedback" data-fb="u11_7"></div></div>
+
+<div class="task"><h3><span class="taskno">8.</span>В кой ред е допусната правописна грешка?</h3>
+<div class="choices">
+<label class="choice"><input type="radio" name="u11_8" value="А">А) водопой, гръмоотвод, високо-говорител</label>
+<label class="choice"><input type="radio" name="u11_8" value="Б">Б) ценoразпис, триетажен, осемгодишен</label>
+<label class="choice"><input type="radio" name="u11_8" value="В">В) синьо-червен, бледорозов, четиридневен</label>
+<label class="choice"><input type="radio" name="u11_8" value="Г">Г) военнопленник, българско-английски, риболов</label></div><div class="feedback" data-fb="u11_8"></div></div>
+
+<div class="task"><h3><span class="taskno">9.</span>Свържете оградените думи по двойки и образувайте сложни думи. Подредете ги в две колонки – със слято писане и с полуслято писане. Съставете изречения с три от сложните имена.</h3>
+<div class="wordbank"><span class="word">ловен</span><span class="word">кино</span><span class="word">световен</span><span class="word">министър</span><span class="word">сто</span><span class="word">рибарски</span><span class="word">покупка</span><span class="word">известен</span><span class="word">продажба</span><span class="word">годишен</span><span class="word">председател</span><span class="word">салон</span></div>
+<div class="two"><div class="entry"><b>Слято писане</b><textarea data-answer="киносалон; световноизвестен; стогодишен" placeholder="Запишете трите сложни думи"></textarea></div><div class="entry"><b>Полуслято писане</b><textarea data-answer="ловно-рибарски; министър-председател; покупко-продажба" placeholder="Запишете трите сложни думи"></textarea></div></div>
+<label class="field">Изречения с три от сложните имена</label><textarea placeholder="Съставете изречения..."></textarea></div>
+
+<div class="task"><h3><span class="taskno">10.</span>На мястото на всяка схема запишете в тетрадките си тази от оградените думи, която ѝ съответства по морфемен строеж. Включете и кратките неоградени думи. Ако работите правилно, ще прочетете народна мъдрост. Разтълкувайте я.</h3>
+<div class="wordbank"><span class="word">ягоди</span><span class="plainword">не се</span><span class="word">ходи</span><span class="word">кошница</span><span class="plainword">на</span><span class="word">прехвалени</span><span class="plainword">с</span><span class="word">голяма</span></div>
+<p class="hint">Схемите са възпроизведени с цветните фигури от учебника. Въведете думата, която съответства на всяка схема.</p>
+<div class="schema"><b>1.</b><span class="shape triangleL"></span><span class="line">–</span><span class="shape"></span><span class="line">–</span><span class="shape triangleR"></span><span class="line">–</span><span class="shape circle"></span></div><input type="text" placeholder="Дума № 1">
+<div class="schema"><b>2.</b><span class="shape"></span><span class="line">–</span><span class="shape circle"></span></div><input type="text" placeholder="Дума № 2">
+<div class="schema"><b>3.</b><span class="shape"></span><span class="line">–</span><span class="shape triangleR"></span></div><input type="text" placeholder="Дума № 3">
+<div class="schema"><b>4.</b><span class="shape"></span><span class="line">–</span><span class="shape circle"></span></div><input type="text" placeholder="Дума № 4">
+<div class="schema"><b>5.</b><span class="shape"></span><span class="line">–</span><span class="shape triangleR"></span><span class="line">–</span><span class="shape circle"></span></div><input type="text" placeholder="Дума № 5">
+<label class="field">Народна мъдрост</label><input type="text" data-answer="На прехвалени ягоди не се ходи с голяма кошница" placeholder="Запишете поговорката">
+<label class="field">Разтълкувайте поговорката</label><textarea data-answer="Не трябва да се подхожда с големи очаквания, когато нещо прекалено се възхвалява." placeholder="Обяснете значението ѝ със свои думи"></textarea>
+<div class="key">На прехвалени ягоди не се ходи с голяма кошница. Значение: Не трябва да се подхожда с големи очаквания, когато нещо прекалено се възхвалява.</div></div>
+<div class="key"><b>Ключ за задачи 5–8:</b> 5. Б; 6. А; 7. Г; 8. А.</div>
+</section>
+
+<section class="unit">
+<div class="unithead"><h2>Правопис и правоговор на морфемите</h2></div>
+<div class="task"><h3><span class="taskno">1.</span>Препишете правилно написаната дума във всеки ред. Включете пет от думите в създадени от вас изречения.</h3>
+<table>
+<tbody><tr><td>безмислен – безсмислен – бесмислен</td></tr>
+<tr><td>въстание – възстание – възтание</td></tr>
+<tr><td>потискам – подтискам – поттискам</td></tr>
+<tr><td>подтиквам – поттиквам – подтиквaм</td></tr>
+<tr><td>разстояние – растояние – разстояние</td></tr>
+<tr><td>космонавт – космонафт</td></tr>
+<tr><td>цъфтеж – цъфтеш</td></tr>
+<tr><td>гонидба – гонитба</td></tr></tbody></table>
+<label class="field">Препишете осемте правилни думи</label><textarea data-answer="безсмислен, въстание, потискам, подтиквам, разстояние, космонавт, цъфтеж, гонитба"></textarea>
+<label class="field">Изречения с пет от думите</label><textarea placeholder="Съставете пет изречения..."></textarea>
+<div class="key">безсмислен, въстание, потискам, подтиквам, разстояние, космонавт, цъфтеж, гонитба.</div></div>
+
+<div class="task"><h3><span class="taskno">2.</span>Попълнете липсващата буква във всяка дума.</h3>
+<table><tbody><tr><th>Букви</th><th>Думи с липсваща буква</th></tr>
+<tr><td>з/с</td><td>въ_кликвам, _добрявам, и_качвам, _града, _борник</td></tr>
+<tr><td>г/м</td><td>по_сказвам, о_говор, жени_ба, уре_ба</td></tr>
+<tr><td>ъ/к</td><td>оте_чителен, сме_чавам, ане_дот, е_зотичен, фла_че</td></tr></tbody></table>
+<label class="field">Запишете думите с попълнени букви</label><textarea data-answer="възкликвам, сдобрявам, изкачвам, сграда, сборник, подсказвам, отговор, женитба, уредба, отегчителен, смекчавам, анекдот, екзотичен, флагче"></textarea>
+<div class="key">възкликвам, сдобрявам, изкачвам, сграда, сборник, подсказвам, отговор, женитба, уредба, отегчителен, смекчавам, анекдот, екзотичен, флагче.</div></div>
+
+<div class="task"><h3><span class="taskno">3.</span>Членувайте изброените съществителни имена. Включете пет от членуваните думи в създадени от вас изречения.</h3>
+<p><b>пролет, хубост, участ, любов, нощ, пещ, смес, вещ</b></p>
+<p><b>овчар, коментар, аптекар, буквар, строител, родител</b></p>
+<label class="field">Членувани форми</label><textarea data-answer="пролетта, хубостта, участта, любовта, нощта, пещта, сместа, вещта; овчарят (овчаря), коментарът (коментара), аптекарят (аптекаря), букварът (буквара), строителят (строителя), родителят (родителя)"></textarea>
+<label class="field">Изречения с пет от членуваните думи</label><textarea placeholder="Съставете изречения..."></textarea>
+<div class="key">пролетта, хубостта, участта, любовта, нощта, пещта, сместа, вещта; овчарят (овчаря), коментарът (коментара), аптекарят (аптекаря), букварът (буквара), строителят (строителя), родителят (родителя).</div></div>
+
+<div class="task"><h3><span class="taskno">4.</span>Напишете колкото можете повече думи с изброените представки: <i>раз-, без-, из-, въз-, под-, пред-, над-, от-, с-, съ-, във-.</i></h3>
+<textarea style="min-height:130px" placeholder="Напишете думите с изброените представки..."></textarea></div>
+
+<div class="task"><h3><span class="taskno">5.</span>Прочетете текста, в който ученик е допуснал 12 правописни грешки. Препишете го и отстранете грешките.</h3>
+<p>Ще му разкажа една история, която знам от малак. Всеки път, когато я чуя, я харесвам все повече и повече. Защото и с историйте се случва същото като с хората – някои с възраста стават по-хубави.</p>
+<p>Сигурно си ходил на село и си виждал селски къщици със сламените им покриви, по които често растът бурени и мъх. Пешя стърчи от стената като дебел тумбак [корем]. Точно в такава къща живееха старец и старица. Колкото и да бяха бедни, все пак имаха кон, който си пасеше трева в мака и така се изхранваше. С него стария селянин яздеше до близкия град, с него обслужваше на съседите. Но нямаше да е зле, ако продадаха коня или го заменяха за нещо по-полезно. Но какво да бъде?</p>
+<p>– Днес е пазарен ден. Отведи коня в града, продай го или го замени за нещо по-полезно. Каквото и да направиш, все ще е добре!</p>
+<p class="hint">По Ханс Кристиан Андерсен, „Каквото стори дядо, все е добре“</p>
+<div class="instruction"><b>ВАЖНО:</b> Препишете целия текст в тетрадките и там поправете правописните грешки. В интерактивната тетрадка запишете САМО думите, които коригирате.</div>
+<label class="field">Думи, които коригирате (само тук)</label><textarea style="min-height:90px" placeholder="Запишете само поправените думи..."></textarea>
+<p class="hint">Целият текст се преписва и редактира в тетрадките, а не тук.</p>
+<div class="key">разкажа, малък, историите, възрастта, сигурно, растат, пещта, изхранваше, близкия, услужваше, съседите, отведи.</div></div>
+
+<div class="task"><h3><span class="taskno">6.</span>Напишете свое продължение на приказката.</h3>
+<p>• Прочетете създадения текст и редактирайте допуснатите правописни грешки.</p>
+<p>• При кои думи направихте справка в правописен речник?</p>
+<div class="instruction"><b>ВАЖНО:</b> Напишете продължението на приказката в тетрадките. Прочетете го и поправете допуснатите правописни грешки там. Цялата задача се изпълнява САМО в тетрадката.</div></div>
+
+<div class="task"><h3><span class="taskno">7.</span>Някои думи се различават само по последната си съгласна – звучна или беззвучна. Съставете изречения с тези думи.</h3>
+<div class="wordbank"><span class="word">рог – рок</span><span class="word">под – пот</span><span class="word">маг – мак</span><span class="word">шев – шеф</span></div>
+<label class="field">Изречения с думите</label><textarea placeholder="Съставете изречения с всяка двойка думи..."></textarea></div>
+
+<div class="task"><h3><span class="taskno">8.</span>В кой ред е допусната правописна грешка?</h3>
+<div class="choices">
+<label class="choice"><input type="radio" name="u12_8" value="А">А) безсмъртен</label>
+<label class="choice"><input type="radio" name="u12_8" value="Б">Б) възхищение</label>
+<label class="choice"><input type="radio" name="u12_8" value="В">В) отделям</label>
+<label class="choice"><input type="radio" name="u12_8" value="Г">Г) възстановявам</label></div><div class="feedback" data-fb="u12_8"></div></div>
+
+<div class="task"><h3><span class="taskno">9.</span>В кой ред НЕ е допусната правописна грешка?</h3>
+<div class="choices">
+<label class="choice"><input type="radio" name="u12_9" value="А">А) възмущение</label>
+<label class="choice"><input type="radio" name="u12_9" value="Б">Б) държът</label>
+<label class="choice"><input type="radio" name="u12_9" value="В">В) злобявам</label>
+<label class="choice"><input type="radio" name="u12_9" value="Г">Г) геройте</label></div><div class="feedback" data-fb="u12_9"></div></div>
+
+<div class="task"><h3><span class="taskno">10.</span>В кой ред НЕ е допусната грешка в изговора на думата?</h3>
+<div class="choices">
+<label class="choice"><input type="radio" name="u12_10" value="А">А) [пренесъ̀т]</label>
+<label class="choice"><input type="radio" name="u12_10" value="Б">Б) [мѝслиме]</label>
+<label class="choice"><input type="radio" name="u12_10" value="В">В) [вратàрът]</label>
+<label class="choice"><input type="radio" name="u12_10" value="Г">Г) [нòкътът]</label></div><div class="feedback" data-fb="u12_10"></div></div>
+
+<div class="task"><h3><span class="taskno">11.</span>В кое изречение има правописна грешка?</h3>
+<div class="choices">
+<label class="choice"><input type="radio" name="u12_11" value="А">А) Те ще предадат събраните дрехи на нуждаещите се.</label>
+<label class="choice"><input type="radio" name="u12_11" value="Б">Б) Щастливото дете постоянно се усмихваше.</label>
+<label class="choice"><input type="radio" name="u12_11" value="В">В) Ние почетохме паметта на героите от Априлското въстание.</label>
+<label class="choice"><input type="radio" name="u12_11" value="Г">Г) Той си купува всеки нов сборник със задачи по математика.</label></div><div class="feedback" data-fb="u12_11"></div></div>
+
+<div class="task"><h3><span class="taskno">12.</span>В коя от подчертаните думи НЯМА правописна грешка?</h3>
+<p><u>Учасниците</u> (А) в <u>искачваше</u> (Б) на върха <u>преодоляха</u> (В) всички <u>препядствия</u> (Г).</p>
+<div class="choices">
+<label class="choice"><input type="radio" name="u12_12" value="А">А) Учасниците</label>
+<label class="choice"><input type="radio" name="u12_12" value="Б">Б) искачваше</label>
+<label class="choice"><input type="radio" name="u12_12" value="В">В) преодоляха</label>
+<label class="choice"><input type="radio" name="u12_12" value="Г">Г) препядствия</label></div><div class="feedback" data-fb="u12_12"></div></div>
+<div class="key"><b>Ключ за задачи 8–12:</b> 8. Г; 9. А; 10. А; 11. Б; 12. В.</div>
+</section>
+<footer>Дигитална работна тетрадка по български език, 5. клас</footer>
+</main>
+<script>
+const mc={u11_5:"Б",u11_6:"А",u11_7:"Г",u11_8:"А",u12_8:"Г",u12_9:"А",u12_10:"А",u12_11:"Б",u12_12:"В"};
+function clean(s){return(s||"").toLocaleLowerCase("bg").replace(/[–—]/g,"-").replace(/\s+/g," ").replace(/[.,;:!?]/g,"").trim()}
+function allTasksComplete(){
+ const fields=[...document.querySelectorAll('main input[type="text"], main textarea')];
+ const radios=[...document.querySelectorAll('main input[type="radio"]')];
+ const groups=[...new Set(radios.map(x=>x.name))];
+ return fields.every(x=>x.value.trim().length>0) && groups.every(name=>document.querySelector('input[name="'+name+'"]:checked'));
+}
+function updateCompletion(){
+ const fields=[...document.querySelectorAll('main input[type="text"], main textarea')];
+ const radios=[...document.querySelectorAll('main input[type="radio"]')];
+ const groups=[...new Set(radios.map(x=>x.name))];
+ const total=fields.length+groups.length;
+ const done=fields.filter(x=>x.value.trim().length>0).length+groups.filter(name=>document.querySelector('input[name="'+name+'"]:checked')).length;
+ const pct=total?Math.round(done/total*100):100;
+ document.getElementById('score').textContent='Попълнени: '+pct+'%';
+ const ready=allTasksComplete();
+ document.getElementById('keyBtn').disabled=!ready;
+ document.getElementById('completion').textContent=ready?'Всички задачи са попълнени. Ключът за проверка е отключен.':'Ключът е заключен. Попълнени са '+done+' от '+total+' полета/избора.';
+}
+function check(){
+ let n=0,ok=0;
+ Object.entries(mc).forEach(([name,ans])=>{n++;let x=document.querySelector('input[name="'+name+'"]:checked'),f=document.querySelector('[data-fb="'+name+'"]');if(x&&x.value===ans){ok++;f.textContent='Вярно!';f.className='feedback good'}else{f.textContent=x?'Не е вярно. Опитай отново.':'Избери отговор.';f.className='feedback wrong'}});
+ document.getElementById('score').textContent='Верни избираеми отговори: '+ok+' / '+n;
+ updateCompletion();
+}
+function reveal(){
+ if(!allTasksComplete())return;
+ document.querySelectorAll('[data-answer]').forEach(el=>{let k=document.createElement('div');k.className='key visible';k.textContent='Примерен отговор: '+el.dataset.answer;el.insertAdjacentElement('afterend',k)});
+ Object.entries(mc).forEach(([name,ans])=>{let f=document.querySelector('[data-fb="'+name+'"]');if(f){f.textContent='Верен отговор: '+ans;f.className='feedback good'}});
+ document.querySelectorAll('.key').forEach(k=>k.classList.add('visible'));
+ document.getElementById('keyBtn').textContent='Ключът е показан';
+ document.getElementById('keyBtn').disabled=true;
+}
+function resetAll(){document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('input[type=text],textarea').forEach(x=>x.value='');document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback'});document.querySelectorAll('.key').forEach(x=>x.remove());document.getElementById('keyBtn').textContent='Ключ за проверка – след всички задачи';updateCompletion()}
+document.addEventListener('input',updateCompletion);
+document.addEventListener('change',updateCompletion);
+updateCompletion();
+</script></body></html>
