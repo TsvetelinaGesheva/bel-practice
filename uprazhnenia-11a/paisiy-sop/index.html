@@ -318,4 +318,45 @@ resetBtn.addEventListener('click', () => {
 render();
 </script>
 
+<!--rc-start--><script>(function(){
+var d=document;
+var box=d.createElement('section');
+box.setAttribute('data-rc','1');
+box.style.cssText='max-width:780px;margin:24px auto;padding:0 14px 24px;font:16px/1.5 Arial,sans-serif;color:#243247;box-sizing:border-box';
+box.innerHTML='<details style="background:#fff;border:2px solid #8a9bb0;border-radius:14px;padding:6px 14px"><summary style="min-height:44px;line-height:44px;cursor:pointer;font-weight:bold">📋 Изпрати резултата на учителя</summary>'
++'<p style="margin:8px 0">1. Напиши името и класа си. 2. Натисни „Копирай резултата“. 3. Постави (Paste) текста в съобщение до учителя. Направи това, когато завършиш.</p>'
++'<label for="rc-name" style="display:block;font-weight:bold;margin:8px 0 4px">Име и клас</label>'
++'<input id="rc-name" type="text" autocomplete="off" style="width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:2px solid #8a9bb0;border-radius:10px">'
++'<button id="rc-copy" type="button" style="display:block;min-height:44px;margin:12px 0 8px;padding:10px 18px;border:0;border-radius:10px;background:#315f8c;color:#fff;font:bold 16px Arial,sans-serif;cursor:pointer">Копирай резултата</button>'
++'<div id="rc-msg" aria-live="polite" style="font-weight:bold;min-height:24px"></div>'
++'<textarea id="rc-text" readonly rows="8" style="display:none;width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:2px solid #8a9bb0;border-radius:10px;margin-top:8px"></textarea></details>';
+d.body.appendChild(box);
+var st=d.createElement('style');st.textContent='@media print{[data-rc]{display:none!important}}';d.head.appendChild(st);
+function $(i){return d.getElementById(i)}
+function msg(t,bad){var m=$('rc-msg');m.textContent=t;m.style.color=bad?'#9b3b32':'#176b3a'}
+function generic(){
+box.style.display='none';
+var t=(d.body.innerText||'').replace(/\n{3,}/g,'\n\n').trim();
+box.style.display='';
+var f=[];
+[].forEach.call(d.querySelectorAll('textarea,input[type=text]'),function(e){
+if(e.value&&e.offsetParent!==null&&e.id.indexOf('rc-')!==0)f.push('• '+(e.getAttribute('aria-label')||e.placeholder||e.name||e.id||'поле')+': '+e.value)});
+return t+(f.length?'\n\nВъведени отговори:\n'+f.join('\n'):'')}
+function extra(){var sc=0,o=[];questions.forEach(function(q,i){var r=d.querySelector('input[name="q'+i+'"]:checked'),a=r?Number(r.value):null;if(a===q.c)sc++;o.push((i+1)+'. '+q.q+' → '+(a===null?'(без отговор)':q.a[a]+(a===q.c?' ✓':' ✗ (верният е: '+q.a[q.c]+')')))});return 'Верни отговори: '+sc+' от '+questions.length+'\n\n'+o.join('\n')}
+function build(n){
+var b='';
+try{if(typeof extra==='function')b=extra()}catch(e){b=''}
+if(!b)b=generic();
+return 'Игра: '+d.title+'\nИме и клас: '+n+'\nДата: '+new Date().toLocaleString('bg-BG')+'\n\n'+b}
+$('rc-copy').addEventListener('click',function(){
+var n=$('rc-name').value.replace(/^\s+|\s+$/g,'');
+if(!n){msg('Първо напиши името и класа си.',true);$('rc-name').focus();return}
+var t=build(n),ta=$('rc-text');
+ta.value=t;ta.style.display='block';
+var okm='✓ Копирано! Сега го постави (Paste) в съобщение до учителя.',
+bad='Копирай текста по-долу ръчно (маркирай го и натисни Копирай) и го прати на учителя.';
+function manual(){ta.focus();ta.select();try{ta.setSelectionRange(0,t.length)}catch(e){}var ok=false;try{ok=d.execCommand('copy')}catch(e){}msg(ok?okm:bad,!ok)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){msg(okm)},manual)}else{manual()}
+});
+})();</script><!--rc-end-->
 </body></html>
