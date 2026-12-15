@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Езикови упражнения</title>
+<style>
+:root{--ink:#203047;--blue:#245b86;--pale:#eef5fa;--green:#e8f5ec;--red:#fff0ed;--line:#cbd8e2}
+*{box-sizing:border-box} body{margin:0;background:#f4f7fa;color:var(--ink);font:20px/1.55 Arial,sans-serif}
+main{max-width:780px;margin:24px auto;padding:18px} header,.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 3px 14px #18334a0d}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.2;margin:0 0 10px} h2{font-size:25px;margin:0 0 12px}
+.muted{color:#526579;font-size:17px}.progress{height:12px;background:#e4ebf1;border-radius:20px;overflow:hidden;margin:18px 0}.bar{height:100%;width:0;background:#3979a8;transition:width .2s}
+.question{font-size:26px;font-weight:700;line-height:1.35;margin:22px 0}.answers{display:grid;gap:12px}.answer,button{font:inherit;border:2px solid var(--blue);border-radius:13px;padding:14px 18px;background:white;color:var(--ink);cursor:pointer;text-align:left}.answer:hover,button:hover{background:var(--pale)}button:focus,.answer:focus{outline:4px solid #f0c65b;outline-offset:2px}.answer:disabled{cursor:default;opacity:1}.answer.correct{background:var(--green);border-color:#38804d}.answer.wrong{background:var(--red);border-color:#b74b3c}
+.feedback{margin:18px 0 0;padding:14px;border-radius:12px;background:var(--pale);min-height:58px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.primary{background:var(--blue);color:white;text-align:center}.primary:hover{background:#194769}.small{font-size:16px;padding:10px 14px}.hidden{display:none}.center{text-align:center}.score{font-size:30px;font-weight:bold}
+@media(max-width:520px){main{padding:10px;margin:8px auto}.panel,header{padding:18px}.question{font-size:23px}}
+</style></head>
+<body><noscript><p style="padding:16px">Тази страница изисква включен JavaScript.</p></noscript><main>
+<header>
+<h1>Езикови упражнения</h1>
+<p>Прочети изречението. Избери един отговор. След всеки отговор ще видиш дали е правилен и кратко обяснение.</p>
+<p><strong>Можеш да работиш спокойно:</strong></p>
+<ul>
+<li>Няма ограничение във времето.</li>
+<li>Можеш да използваш подсказка.</li>
+<li>Можеш да опиташ отново.</li>
+<li>Можеш да помолиш някого да прочете условието на глас.</li>
+</ul>
+</header>
+<section class="panel" id="quiz" aria-live="polite">
+<div class="muted" id="count">Задача 1 от 20</div><div class="progress"><div class="bar" id="bar" style="width: 0%;"></div></div>
+<h2 id="topic">Променливо Я</h2><div class="question" id="question">Коя дума е написана правилно?</div><div class="answers" id="answers"><button class="answer">летен</button><button class="answer">лятен</button></div>
+<div class="feedback" id="feedback" aria-live="polite">Избери един отговор.</div>
+<div class="actions"><button class="small" id="skip">Пропусни</button><button class="primary" id="next">Напред</button></div>
+</section>
+<section class="panel hidden center" id="done"><h2>Браво! Завърши упражненията!</h2><p class="score" id="result"></p><p id="message"></p><button class="primary" onclick="restart()">Опитай отново</button></section>
+</main>
+<script>
+const tasks=[
+{topic:'Променливо Я',q:'Коя дума е написана правилно?',a:['летен','лятен'],c:0,why:'Правилно е „летен“. В тази форма следва мека сричка.'},
+{topic:'Променливо Я',q:'Коя е правилната форма за множествено число?',a:['видели','видяли'],c:0,why:'Правилно е „видели“.'},
+{topic:'Променливо Я',q:'Попълни: „ИГРАЧКИТЕ са … по пода.“',a:['разпилени','разпиляни'],c:0,why:'Правилно е „разпилени“. В тази форма за множествено число се пише Е.'},
+{topic:'Предлози В и С',q:'Попълни: „Отивам … Варна.“',a:['във Варна','в Варна'],c:0,why:'Преди дума, която започва с В, използваме „във“.'},
+{topic:'Предлози В и С',q:'Попълни: „Говоря … сестра ми.“',a:['със сестра ми','с сестра ми'],c:0,why:'Преди дума, която започва със С, използваме „със“.'},
+{topic:'Предлози В и С',q:'Попълни: „Пътувам … влак.“',a:['във влак','в влак'],c:0,why:'Преди дума, която започва с В, използваме „във“.'},
+{topic:'Главна буква',q:'Кое име е написано правилно?',a:['България','българия'],c:0,why:'Името на държавата България се пише с главна буква.'},
+{topic:'Главна буква',q:'Кое изречение започва правилно?',a:['Днес е слънчево.','днес е слънчево.'],c:0,why:'Началото на всяко изречение се пише с главна буква.'},
+{topic:'Малка буква',q:'Как правилно се пише името на ден от седмицата?',a:['понеделник','Понеделник'],c:0,why:'Имената на дните от седмицата се пишат с малка буква.'},
+{topic:'Малка буква',q:'Как правилно се пише името на езика?',a:['български','Български'],c:0,why:'Имената на езиците се пишат с малка буква.'},
+{topic:'Главна буква',q:'Кое име на град е написано правилно?',a:['Пловдив','пловдив'],c:0,why:'Имената на населени места са собствени имена и се пишат с главна буква.'},
+{topic:'Главна буква',q:'Избери правилното изписване: „… Европа“',a:['Западна Европа','западна Европа'],c:0,why:'В съставното собствено име „Западна Европа“ началната съставка се пише с главна буква.'},
+{topic:'Малка буква',q:'Коя дума е написана правилно?',a:['декември','Декември'],c:0,why:'Имената на месеците се пишат с малка буква.'},
+{topic:'Малка буква',q:'Как се пише названието на жител на България?',a:['българин','Българин'],c:0,why:'Названията на жители на държави се пишат с малка буква.'},
+{topic:'Главна буква',q:'Кое изписване е правилно?',a:['Черно море','черно море'],c:0,why:'„Черно море“ е съставно собствено географско име.'},
+{topic:'Променливо Я',q:'Избери правилната форма: „Те са … пред входа.“',a:['спрели','спряли'],c:0,why:'Правилно е „спрели“. Във формите за множествено число на тези причастия се пише Е.'},
+{topic:'Променливо Я',q:'Коя дума е правилна в изречението: „Той пише с … ръка.“',a:['лява','лева'],c:0,why:'Правилно е „лява“. Я се запазва пред твърда сричка.'},
+{topic:'Променливо Я',q:'Попълни: „Миналата седмица … на гости.“',a:['бяхме','бехме'],c:0,why:'Правилно е „бяхме“. Я се запазва във формите за първо и второ лице множествено число: бях – бяхме.'},
+{topic:'Предлози В и С',q:'Попълни: „Живея … Франция.“',a:['във Франция','в Франция'],c:0,why:'Преди дума, която започва с Ф, използваме „във“.'},
+{topic:'Предлози В и С',q:'Попълни: „Отивам … Зорница.“',a:['със Зорница','с Зорница'],c:0,why:'Преди дума, която започва със З, използваме „със“.'}
+];
+let index=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function render(){answered=false;const t=tasks[index];$('count').textContent=`Задача ${index+1} от ${tasks.length}`;$('bar').style.width=`${index/tasks.length*100}%`;$('topic').textContent=t.topic;$('question').textContent=t.q;$('answers').innerHTML='';$('feedback').textContent='Избери един отговор.';$('next').classList.remove('hidden');$('skip').classList.remove('hidden');t.a.forEach((v,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>choose(i);$('answers').appendChild(b)});}
+function choose(i){if(answered)return;answered=true;const t=tasks[index];[...$('answers').children].forEach((b,j)=>{b.disabled=true;if(j===t.c)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});if(i===t.c){score++;$('feedback').textContent='Браво! '+t.why}else{$('feedback').textContent='Няма проблем. '+t.why}$('next').classList.remove('hidden');$('skip').classList.add('hidden');}
+function advance(){index++;if(index>=tasks.length){$('quiz').classList.add('hidden');$('done').classList.remove('hidden');$('bar').style.width='100%';$('result').textContent=`${score} от ${tasks.length} верни отговора`; $('message').textContent=score>=8?'Чудесна работа! Продължавай така.':'Благодаря, че опита! Можеш да повториш задачите и да упражниш правилата.';}else render()}
+function restart(){index=0;score=0;$('done').classList.add('hidden');$('quiz').classList.remove('hidden');render()}
+$('next').onclick=advance;$('skip').onclick=advance;render();
+</script>
+</body></html>
