@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>„Паисий“, Иван Вазов — „Епопея на забравените“</title>
+<style>
+  :root { color-scheme: light; --ink:#243247; --muted:#607086; --accent:#315f8c; --soft:#eef4f8; --good:#176b3a; --bad:#9b3b32; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 14px; background:#f3f5f7; color:var(--ink); font:17px/1.5 Arial, sans-serif; }
+  main { max-width:760px; margin:auto; background:white; border-radius:18px; padding:clamp(18px,4vw,32px); box-shadow:0 5px 24px #172b3b12; }
+  header { text-align:center; border-bottom:1px solid #e1e7ec; padding-bottom:18px; margin-bottom:22px; }
+  .eyebrow { color:var(--accent); font-weight:bold; letter-spacing:.04em; font-size:.9rem; }
+  h1 { margin:8px 0; font-size:clamp(1.5rem,5vw,2.1rem); }
+  .intro { color:var(--muted); margin:8px auto 0; max-width:560px; }
+  .instructions { background:var(--soft); border-radius:12px; padding:14px 16px; margin:18px 0 22px; }
+  .question { border:1px solid #e0e6eb; border-radius:13px; padding:17px; margin:15px 0; }
+  .question h2 { font-size:1.08rem; margin:0 0 12px; }
+  .option { display:flex; gap:11px; align-items:flex-start; padding:10px 12px; margin:7px 0; border:1px solid #dce3e9; border-radius:10px; cursor:pointer; }
+  .option:hover { background:#f7fafc; }
+  .option input { margin-top:5px; accent-color:var(--accent); transform:scale(1.15); }
+  .feedback { margin:10px 0 0; font-size:.95rem; font-weight:bold; }
+  .correct { color:var(--good); } .incorrect { color:var(--bad); }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+  button { border:0; border-radius:10px; padding:13px 18px; font-size:1rem; font-weight:bold; cursor:pointer; }
+  #check { background:var(--accent); color:white; flex:1; }
+  #reset { background:#e9eef2; color:var(--ink); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  #result { display:none; margin-top:20px; padding:18px; background:var(--soft); border-radius:13px; text-align:center; }
+  #score { font-size:2rem; color:var(--good); font-weight:bold; }
+  .progress { height:9px; background:#e6ebef; border-radius:20px; overflow:hidden; margin:12px 0; }
+  #bar { height:100%; width:0; background:var(--accent); transition:width .2s; }
+  .small { color:var(--muted); font-size:.9rem; }
+  @media print { body { background:white; } main { box-shadow:none; } .actions, #result { display:none !important; } }
+</style>
+</head>
+<body><noscript><p style="padding:16px">Тази страница изисква включен JavaScript.</p></noscript>
+<main>
+  <header>
+    <div class="small">БЪЛГАРСКИ ЕЗИК И ЛИТЕРАТУРА · 11. КЛАС</div>
+    <h1>„Паисий“, Иван Вазов</h1>
+    <div><strong>„Епопея на забравените“</strong></div>
+    <p class="intro">Здравей! Прочети въпроса и избери един от трите отговора. Не бързай — можеш да работиш самостоятелно или с помощта на родител.</p>
+  </header>
+
+  <div class="instructions">
+    <strong>Как да работиш?</strong><br>
+    1. Прочети въпроса.<br>
+    2. Отбележи един отговор.<br>
+    3. Когато отговориш на всички въпроси, натисни „Провери отговорите“.
+  </div>
+
+  <div id="progressText" class="small">Отговорени въпроси: 0 от 10</div>
+  <div class="progress" aria-hidden="true"><div id="bar" style="width: 0%;"></div></div>
+  <form id="quiz" autocomplete="off">
+    <section class="question" id="question-0">
+      <h2>1. Кой е авторът на одата „Паисий“?</h2>
+      
+        <label class="option">
+          <input type="radio" name="q0" value="0">
+          <span>Иван Вазов</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q0" value="1">
+          <span>Христо Ботев</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q0" value="2">
+          <span>Елин Пелин</span>
+        </label>
+      <div class="feedback" id="feedback-0" aria-live="polite"></div>
+    </section>
+    <section class="question" id="question-1">
+      <h2>2. Кой е Паисий Хилендарски?</h2>
+      
+        <label class="option">
+          <input type="radio" name="q1" value="0">
+          <span>Български цар</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q1" value="1">
+          <span>Български монах и книжовник</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q1" value="2">
+          <span>Български войник</span>
+        </label>
+      <div class="feedback" id="feedback-1" aria-live="polite"></div>
+    </section>
+    <section class="question" id="question-2">
+      <h2>3. Как се нарича книгата, написана от Паисий?</h2>
+      
+        <label class="option">
+          <input type="radio" name="q2" value="0">
+          <span>Под игото</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q2" value="1">
+          <span>Немили-недраги</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q2" value="2">
+          <span>История славянобългарска</span>
+        </label>
+      <div class="feedback" id="feedback-2" aria-live="polite"></div>
+    </section>
+    <section class="question" id="question-3">
+      <h2>4. През коя година Паисий завършва своята книга?</h2>
+      
+        <label class="option">
+          <input type="radio" name="q3" value="0">
+          <span>1762 г.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q3" value="1">
+          <span>1878 г.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q3" value="2">
+          <span>1885 г.</span>
+        </label>
+      <div class="feedback" id="feedback-3" aria-live="polite"></div>
+    </section>
+    <section class="question" id="question-4">
+      <h2>5. В кой цикъл е включена одата „Паисий“?</h2>
+      
+        <label class="option">
+          <input type="radio" name="q4" value="0">
+          <span>Хайдушки песни</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q4" value="1">
+          <span>Епопея на забравените</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q4" value="2">
+          <span>Лирика</span>
+        </label>
+      <div class="feedback" id="feedback-4" aria-live="polite"></div>
+    </section>
+    <section class="question" id="question-5">
+      <h2>6. Какво символизира светлината в одата?</h2>
+      
+        <label class="option">
+          <input type="radio" name="q5" value="0">
+          <span>Страх</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q5" value="1">
+          <span>Тъга</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q5" value="2">
+          <span>Знание и пробуждане</span>
+        </label>
+      <div class="feedback" id="feedback-5" aria-live="polite"></div>
+    </section>
+    <section class="question" id="question-6">
+      <h2>7. Кой е важен мотив в творбата?</h2>
+      
+        <label class="option">
+          <input type="radio" name="q6" value="0">
+          <span>Родолюбие</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q6" value="1">
+          <span>Спорт</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q6" value="2">
+          <span>Пътуване</span>
+        </label>
+      <div class="feedback" id="feedback-6" aria-live="polite"></div>
+    </section>
+    <section class="question" id="question-7">
+      <h2>8. Какво събужда Паисий у българите?</h2>
+      
+        <label class="option">
+          <input type="radio" name="q7" value="0">
+          <span>Страх</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q7" value="1">
+          <span>Национално самосъзнание</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q7" value="2">
+          <span>Безразличие</span>
+        </label>
+      <div class="feedback" id="feedback-7" aria-live="polite"></div>
+    </section>
+    <section class="question" id="question-8">
+      <h2>9. Какво символизира мракът в одата?</h2>
+      
+        <label class="option">
+          <input type="radio" name="q8" value="0">
+          <span>Свобода</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q8" value="1">
+          <span>Знание</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q8" value="2">
+          <span>Застой и ограниченост</span>
+        </label>
+      <div class="feedback" id="feedback-8" aria-live="polite"></div>
+    </section>
+    <section class="question" id="question-9">
+      <h2>10. Какво е основното послание на одата?</h2>
+      
+        <label class="option">
+          <input type="radio" name="q9" value="0">
+          <span>Да помним и уважаваме миналото си.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q9" value="1">
+          <span>Да забравим историята.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="q9" value="2">
+          <span>Миналото няма значение.</span>
+        </label>
+      <div class="feedback" id="feedback-9" aria-live="polite"></div>
+    </section></form>
+
+  <div class="actions">
+    <button id="check" type="button" disabled="">Провери отговорите</button>
+    <button id="reset" type="button">Започни отначало</button>
+  </div>
+
+  <section id="result" aria-live="polite" style="display: none;">
+    <div id="score"></div>
+    <h2 id="message"></h2>
+    <p id="resultDetail"></p>
+  </section>
+  <p class="small" style="text-align:center;margin-top:24px">Успех!</p>
+</main>
+
+<script>
+const questions = [
+  { q:"Кой е авторът на одата „Паисий“?", a:["Иван Вазов","Христо Ботев","Елин Пелин"], c:0, why:"Иван Вазов е авторът на одата." },
+  { q:"Кой е Паисий Хилендарски?", a:["Български цар","Български монах и книжовник","Български войник"], c:1, why:"Паисий е български монах и книжовник." },
+  { q:"Как се нарича книгата, написана от Паисий?", a:["Под игото","Немили-недраги","История славянобългарска"], c:2, why:"Това е неговата известна историческа книга." },
+  { q:"През коя година Паисий завършва своята книга?", a:["1762 г.","1878 г.","1885 г."], c:0, why:"Паисий завършва книгата през 1762 година." },
+  { q:"В кой цикъл е включена одата „Паисий“?", a:["Хайдушки песни","Епопея на забравените","Лирика"], c:1, why:"Одата е част от цикъла „Епопея на забравените“." },
+  { q:"Какво символизира светлината в одата?", a:["Страх","Тъга","Знание и пробуждане"], c:2, why:"Светлината символизира духовното пробуждане на народа." },
+  { q:"Кой е важен мотив в творбата?", a:["Родолюбие","Спорт","Пътуване"], c:0, why:"Родолюбие, история, дълг и саможертва са важни мотиви в творбата." },
+  { q:"Какво събужда Паисий у българите?", a:["Страх","Национално самосъзнание","Безразличие"], c:1, why:"Със своята история Паисий събужда националното самосъзнание." },
+  { q:"Какво символизира мракът в одата?", a:["Свобода","Знание","Застой и ограниченост"], c:2, why:"Мракът е свързан със средновековния застой и ограничеността на духа." },
+  { q:"Какво е основното послание на одата?", a:["Да помним и уважаваме миналото си.","Да забравим историята.","Миналото няма значение."], c:0, why:"Паметта за миналото дава сила и самочувствие на народа и го насочва към свободата." }
+];
+
+const form = document.getElementById('quiz');
+const checkBtn = document.getElementById('check');
+const resetBtn = document.getElementById('reset');
+let checked = false;
+
+function render() {
+  form.innerHTML = questions.map((item, i) => `
+    <section class="question" id="question-${i}">
+      <h2>${i+1}. ${item.q}</h2>
+      ${item.a.map((answer, j) => `
+        <label class="option">
+          <input type="radio" name="q${i}" value="${j}">
+          <span>${answer}</span>
+        </label>`).join('')}
+      <div class="feedback" id="feedback-${i}" aria-live="polite"></div>
+    </section>`).join('');
+  form.addEventListener('change', updateProgress);
+  updateProgress();
+}
+function updateProgress() {
+  const count = questions.filter((_, i) => form.querySelector(`input[name="q${i}"]:checked`)).length;
+  document.getElementById('progressText').textContent = `Отговорени въпроси: ${count} от 10`;
+  document.getElementById('bar').style.width = `${count*10}%`;
+  checkBtn.disabled = count !== questions.length;
+  if (checked) checked = false;
+  document.getElementById('result').style.display = 'none';
+  questions.forEach((_,i) => document.getElementById(`feedback-${i}`).textContent = '');
+}
+checkBtn.addEventListener('click', () => {
+  let score = 0;
+  questions.forEach((item, i) => {
+    const selected = form.querySelector(`input[name="q${i}"]:checked`);
+    const feedback = document.getElementById(`feedback-${i}`);
+    if (Number(selected.value) === item.c) {
+      score++;
+      feedback.className = 'feedback correct';
+      feedback.textContent = `✓ Браво! Правилен отговор. ${item.why}`;
+    } else {
+      feedback.className = 'feedback incorrect';
+      feedback.textContent = `Правилен отговор: ${item.a[item.c]}. ${item.why}`;
+    }
+  });
+  document.getElementById('score').textContent = `${score} от 10`;
+  document.getElementById('message').textContent =
+    score === 10 ? 'Прекрасно! Браво! 🏆' :
+    score >= 8 ? 'Отлично се справи! ⭐' :
+    score >= 6 ? 'Много добре! Продължавай! ❤️' :
+    score >= 4 ? 'Добро начало! Упражнявай се още! 💪' :
+    'Не се отказвай! Опитай отново! ❤️';
+  document.getElementById('resultDetail').textContent = 'Прегледай обратната връзка под всеки въпрос.';
+  document.getElementById('result').style.display = 'block';
+  checked = true;
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+});
+resetBtn.addEventListener('click', () => {
+  form.reset();
+  questions.forEach((_,i) => {
+    const f = document.getElementById(`feedback-${i}`);
+    f.textContent = ''; f.className = 'feedback';
+  });
+  checked = false;
+  document.getElementById('result').style.display = 'none';
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+
+</body></html>
